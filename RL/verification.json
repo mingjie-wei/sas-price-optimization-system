@@ -15,7 +15,15 @@
       "04_train_online_dqn.ipynb": 3,
       "05_evaluate_models.ipynb": 5
     },
-    "plots_inspected": true
+    "plots_inspected": true,
+    "runner_check": {
+      "passed": 5,
+      "checks": [
+        "subprocess stderr displayed in notebook output",
+        "nonzero exit status preserved"
+      ],
+      "scope": "Updated runner tested separately; full smoke-cell execution counts refer to the prior runner."
+    }
   },
   "smoke_run": {
     "episodes_collected": 12,
@@ -63,11 +71,11 @@
     "src/workflow.py": "b6cc8c372ec62e8fd0e423178a8b5723f70e9b564c39eaa1178f047105efc025"
   },
   "notebook_sha256": {
-    "01_prepare_environment.ipynb": "1bbab873255f37d85feadc53dbe3bef0a3944adca9a649814149ee15db394cd2",
-    "02_collect_offline_data.ipynb": "478afb6006f58780a004ff65300a293ed14388083c52648f613841d5bb0b78ce",
-    "03_train_offline_cql.ipynb": "a7748865b898942eee386ca1cf9c0adac422a716a6f77a8e437320e316535860",
-    "04_train_online_dqn.ipynb": "4748cf868870eb8244cf0519fb1fa86b61ff067eae10a6218c9047b1d0420f32",
-    "05_evaluate_models.ipynb": "2b441e481047aec6c93a7d135ae49f50c0e2c8dabad4843052f082e13c43ed7c"
+    "01_prepare_environment.ipynb": "956be7e18a3284c3b726badf961a8844884dc9fe0088978d7f0286c7d013e463",
+    "02_collect_offline_data.ipynb": "e1136d8d3d2d7d589f4572cc8150b128d71e10b77294c750ec2888b72ad3099e",
+    "03_train_offline_cql.ipynb": "089d8faf3d3342304fdcd93b24269acf096f560444a388101e17bc97b9130c4e",
+    "04_train_online_dqn.ipynb": "4ec9d8c8f0222755682ccfaf8acb3517c60260243b4c8c809dcebdffa5c6d5c2",
+    "05_evaluate_models.ipynb": "81e28ebd75dbad1c5fe0f527770aff04132e3de8da9dd0b7066fa016e637e46c"
   },
   "packages_installed_locally": false,
   "relocation": {

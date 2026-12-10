@@ -158,12 +158,28 @@ These intervals use 1,000 bootstrap samples of world/hotel/month groups after av
 
 **A changing posted price does not by itself prove adaptive action selection.** The anchor changes over time, so a constant multiplier also produces a changing price path. In the displayed first DTA 30 test example, CQL followed the +20% action throughout while DQN switched actions. That single example does not establish behavior across the whole test set.
 
-## 9. Evidence and next step
+## 9. Follow-up findings from notebook 06
 
-[Notebook 06](notebooks/06_analyze_models.ipynb) provides the follow-up analysis: paired CQL–DQN bootstrap intervals, hotel-type results, training-seed variation, action frequencies, and diagnostic cases. It reads the frozen evaluation exports on CPU and writes to `analysis_06/`. Its full-run results are pending execution; no retraining is required.
+**CQL earned significantly more than DQN at all three horizons under the paired bootstrap analysis.** The adjusted intervals account for the three comparisons and remain above zero.
 
-This report uses the full configuration and implementation, plus saved outputs from the user-executed Colab notebooks. Notebook 02 reported the expected collection totals; notebooks 03–05 contained completed result tables without recorded execution errors. The checkpoint choices in notebook 05 matched the earlier validation results. The underlying Drive checkpoints and episode files were not independently re-audited for this report.
+| Starting DTA | CQL improvement relative to DQN | Adjusted confidence interval |
+|---|---:|---|
+| 30 | +0.608% | +0.479% to +0.744% |
+| 60 | +1.195% | +0.961% to +1.426% |
+| 90 | +0.596% | +0.485% to +0.707% |
 
-Keep this run as the completed comparison. The next analysis should examine action frequencies, switching behavior, and revenue differences by hotel type to understand why the simple rules outperform the learners. Any subsequent model tuning should use training and validation data; a new performance claim after tuning requires a fresh held-out evaluation plan.
+CQL improved on ordinary pricing in 14 of 15 hotel-type/horizon groups. DQN performed better than CQL for airport and suburban select hotels at DTA 30 and 60, but lost revenue against ordinary pricing for convention and resort hotels at those horizons. **Both learners remained below the occupancy rule in every group.** These subgroup comparisons are descriptive, not separate significance tests.
+
+Action choices varied substantially across training seeds. At DTA 30, CQL's high-price action share ranged from 23.34% to 92.28%. DQN changed actions within a larger share of episodes at DTA 90, but this did not produce higher average revenue. More price changes are not necessarily better decisions.
+
+The findings support CQL over DQN for this completed run, not across all possible training runs or real hotels. The intervals condition on the fitted models and two reserved simulated worlds; dependence between hotel-month groups may remain. The next challenge is to beat the occupancy rule, using controlled training and validation experiments before a fresh held-out evaluation.
+
+## 10. Evidence and next step
+
+[Notebook 06](notebooks/06_analyze_models.ipynb) provides the follow-up analysis: paired CQL–DQN bootstrap intervals, hotel-type results, training-seed variation, action frequencies, and diagnostic cases. It reads the frozen evaluation exports on CPU and writes to `analysis_06/`. All seven code cells completed without recorded errors. The saved outputs confirmed matching scenarios, seeds, dates, and opening conditions; the findings are summarized above.
+
+This report uses the full configuration and implementation, plus saved outputs from the user-executed Colab notebooks. Notebook 02 reported the expected collection totals; notebooks 03–06 contained completed result tables without recorded execution errors. The checkpoint choices in notebook 05 matched the earlier validation results. The underlying Drive checkpoints and episode files were not independently re-audited for this report.
+
+Keep this run as the completed comparison. The follow-up analysis describes action choices, training-seed variation, and hotel-type differences, but does not isolate why the simple rules outperform the learners. The next step is controlled comparisons on training and validation data. Any subsequent model tuning should use training and validation data; a new performance claim after tuning requires a fresh held-out evaluation plan.
 
 The run folder contains `selection.json`, `models/`, and `evaluation/`, including `summary.csv`, `by_seed.csv`, and `episodes.csv`. Preserve these artifacts with the executed notebooks. Exact settings are in [configs/full.json](configs/full.json); daily accounting is described in [SIMULATOR.md](SIMULATOR.md).
