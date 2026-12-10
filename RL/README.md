@@ -19,14 +19,17 @@ to Google Drive. Select a GPU runtime for training.
    interaction and compare checkpoints on validation scenarios.
 5. **[05_evaluate_models](notebooks/05_evaluate_models.ipynb):** freeze model choices,
    evaluate reserved test scenarios, and export tables and figures.
+6. **[06_analyze_models](notebooks/06_analyze_models.ipynb):** compare CQL and DQN with
+   paired intervals, inspect hotel types, training seeds, and action choices. Run on CPU
+   after notebook 05; it reads existing exports and saves results to `analysis_06/`.
 
 For a private repository, add a read-access `GITHUB_TOKEN` to Colab Secrets and
 allow notebook access. Publish this branch before running the Colab setup.
 The default Drive destination is `MyDrive/DeepPace/<RUN_NAME>/`.
 
 Use validation to select models. Run the final test after development is complete.
-Keep the executed notebooks, logs, and checkpoints together. The full experiment
-has not been trained; local checks use the separate `smoke.json` configuration.
+Keep the executed notebooks, logs, and checkpoints together. The full experiment was completed in Colab; see [EXPERIMENT_REPORT.md](EXPERIMENT_REPORT.md)
+for the reviewed results. Local checks use the separate `smoke.json` configuration.
 
 ## Environment
 
