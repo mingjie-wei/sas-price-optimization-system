@@ -1,0 +1,63 @@
+{
+  "version": "daily-three-action-v1",
+  "horizons": [
+    30,
+    60,
+    90
+  ],
+  "properties_per_world": 1,
+  "splits": {
+    "train": {
+      "seeds": [
+        910001
+      ],
+      "start": "2023-04-01",
+      "end": "2023-04-02"
+    },
+    "validation": {
+      "seeds": [
+        920001
+      ],
+      "start": "2024-04-01",
+      "end": "2024-04-02"
+    },
+    "test": {
+      "seeds": [
+        930001
+      ],
+      "start": "2025-04-01",
+      "end": "2025-04-02"
+    }
+  },
+  "replicates": 2,
+  "simulation_batch": 2,
+  "workers": 1,
+  "training_seeds": [
+    42
+  ],
+  "hidden": 16,
+  "learning_rate": 0.0003,
+  "batch_size": 8,
+  "reward_scale": 1000.0,
+  "gamma": 1.0,
+  "target_tau": 0.005,
+  "cql_alphas": [
+    0.1
+  ],
+  "offline_updates": 6,
+  "offline_checkpoints": [
+    3,
+    6
+  ],
+  "replay_capacity": 256,
+  "learning_starts": 8,
+  "updates_per_vector_step": 1,
+  "online_checkpoint_passes": [
+    1,
+    2
+  ],
+  "epsilon_start": 1.0,
+  "epsilon_end": 0.1,
+  "epsilon_decay_fraction": 0.7,
+  "bootstrap_samples": 20
+}
