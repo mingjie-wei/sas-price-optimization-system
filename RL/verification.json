@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-09",
+  "status": "local implementation checks passed; full Colab experiment pending",
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "command": "python -m pytest -c RL/pytest.ini RL/tests -q"
+  },
+  "notebooks": {
+    "validation": "nbformat validation and sequential execution of all code cells using smoke.json; no Colab session or Jupyter kernel was launched",
+    "code_cells": {
+      "01_prepare_environment.ipynb": 4,
+      "02_collect_offline_data.ipynb": 4,
+      "03_train_offline_cql.ipynb": 3,
+      "04_train_online_dqn.ipynb": 3,
+      "05_evaluate_models.ipynb": 5
+    },
+    "plots_inspected": true
+  },
+  "smoke_run": {
+    "episodes_collected": 12,
+    "training_transitions": 732,
+    "final_evaluation_episodes": 36,
+    "horizons": [
+      30,
+      60,
+      90
+    ],
+    "world_seeds": [
+      910001,
+      920001,
+      930001
+    ]
+  },
+  "checks": [
+    "raw demand and quote arrays match shared simulator",
+    "31/61/91 decisions and terminal timing",
+    "seven-day history before action",
+    "capacity and original-price refunds including more than 96 accepted bookings",
+    "random draws invariant to batching",
+    "ordinary baseline matches across horizons",
+    "CQL penalty direction and Double DQN terminal targets",
+    "CPU checkpoint and replay recovery after simulated disconnect",
+    "two-worker preparation and collection",
+    "validation-only selection and frozen evaluation",
+    "changed exports and mismatched run settings rejected"
+  ],
+  "not_tested": [
+    "full-size training or collection",
+    "CUDA execution",
+    "Colab authentication, Drive mounting, or runtime disconnects"
+  ],
+  "python": "3.12.11",
+  "sources": {
+    "src/__init__.py": "f316992cef6b275feaf2b15cee3b915a497f9c9f82b5bf55e4f104afd5b46bc0",
+    "src/common.py": "c8d852a17c30abd6aa05ce5f56ee1b5d7bac0a9b148b5ba9dba1a77ab1e8fec1",
+    "src/data.py": "9213d0283996a2bddeee4eb2045ce3b4beaba9d83ce0aea8ae3e795179c3ee96",
+    "src/environment.py": "69376b7f9b511386a593076f17710216d320aa5dcd8428172c40468ec5b37d9a",
+    "src/evaluation.py": "c9e9c83a6b21c55753a7605c4ee614ee5e28dda05850b4575027b17df805b554",
+    "src/models.py": "47e453c9c7ba3717bd75c364a5facf92b7a1a822fad019bf4095c1bbe1b4cb47",
+    "src/reporting.py": "f0d08395e105f7dbe2b735d97107dccaa27141dc15aa2909ec1400e0dd356aff",
+    "src/training.py": "b8c3a2288edb801306850b138b51f1a9c4cd7879a351913380b3039b8a522f2f",
+    "src/workflow.py": "b6cc8c372ec62e8fd0e423178a8b5723f70e9b564c39eaa1178f047105efc025"
+  },
+  "notebook_sha256": {
+    "01_prepare_environment.ipynb": "1bbab873255f37d85feadc53dbe3bef0a3944adca9a649814149ee15db394cd2",
+    "02_collect_offline_data.ipynb": "478afb6006f58780a004ff65300a293ed14388083c52648f613841d5bb0b78ce",
+    "03_train_offline_cql.ipynb": "a7748865b898942eee386ca1cf9c0adac422a716a6f77a8e437320e316535860",
+    "04_train_online_dqn.ipynb": "4748cf868870eb8244cf0519fb1fa86b61ff067eae10a6218c9047b1d0420f32",
+    "05_evaluate_models.ipynb": "2b441e481047aec6c93a7d135ae49f50c0e2c8dabad4843052f082e13c43ed7c"
+  },
+  "packages_installed_locally": false,
+  "relocation": {
+    "package": "RL.src",
+    "branch": "offline-model",
+    "simulator_modules_verified": 9,
+    "sibling_checkout_required": false,
+    "notebook_code_cells_passed": 19
+  }
+}
